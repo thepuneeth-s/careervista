@@ -10,9 +10,10 @@ type ThemeLogoProps = {
   size?: number;
   className?: string;
   priority?: boolean;
+  zoom?: number;
 };
 
-export function ThemeLogo({ size = 44, className, priority = false }: ThemeLogoProps) {
+export function ThemeLogo({ size = 44, className, priority = false, zoom = 1.18 }: ThemeLogoProps) {
   const [isLightMode, setIsLightMode] = useState(false);
 
   useEffect(() => {
@@ -34,13 +35,16 @@ export function ThemeLogo({ size = 44, className, priority = false }: ThemeLogoP
   const activeMode = isLightMode ? "light" : "dark";
 
   return (
-    <Image
-      src={activeLogo}
-      alt={`CareerVista logo (${activeMode} mode)`}
-      width={size}
-      height={size}
-      priority={priority}
-      className={cn("rounded-xl object-cover", className)}
-    />
+    <span className={cn("inline-flex overflow-hidden rounded-full", className)}>
+      <Image
+        src={activeLogo}
+        alt={`CareerVista logo (${activeMode} mode)`}
+        width={size}
+        height={size}
+        priority={priority}
+        className="block object-cover object-center"
+        style={{ transform: `scale(${zoom})` }}
+      />
+    </span>
   );
 }

@@ -1,8 +1,12 @@
-import type { SkillLabel } from "./shared";
-
 export type TalentLensResult = {
   overallScore: number;
-  matchSkills: SkillLabel[];
-  gapSkills: SkillLabel[];
-  tips: string[];
+  scoreBreakdown: Array<{
+    label: string;
+    score: number;
+  }>;
+  skillMatches: string[];
+  skillGaps: string[];
+  keywordSuggestions: string[];
+  improvementTips: string[];
+  strengthSummary: string;
 };

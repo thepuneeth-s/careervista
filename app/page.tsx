@@ -1,10 +1,9 @@
 "use client";
 
-import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect } from "react";
 import { motion } from "framer-motion";
-import { ArrowRight, BarChart3, FileDown, FileText, Sparkles, Users } from "lucide-react";
+import { BarChart3, FileDown, FileText, Sparkles, Users } from "lucide-react";
 import { ThemeLogo } from "@/components/shared/ThemeLogo";
 
 const highlights = [
@@ -42,7 +41,7 @@ export default function IntroPage() {
   }, [router]);
 
   return (
-    <main className="relative flex min-h-screen items-center justify-center overflow-hidden px-6 py-8 md:px-10 lg:px-12">
+    <main className="relative flex min-h-screen items-center justify-center overflow-hidden px-6 py-3 md:px-10 md:py-4 lg:px-12">
       <div className="absolute inset-0 -z-20 bg-[radial-gradient(circle_at_15%_20%,rgba(99,102,241,0.24),transparent_34%),radial-gradient(circle_at_85%_20%,rgba(16,185,129,0.17),transparent_33%),linear-gradient(160deg,#0A0F1E_0%,#101A32_52%,#0D1425_100%)]" />
       <motion.div
         className="absolute -top-28 left-[-8rem] -z-10 h-72 w-72 rounded-full bg-indigo-500/20 blur-3xl"
@@ -56,19 +55,19 @@ export default function IntroPage() {
       />
 
       <motion.section
-        className="glass mx-auto w-full max-w-4xl rounded-[2rem] p-7 md:p-10"
+        className="glass mx-auto w-full max-w-[52rem] rounded-[2rem] border border-white/15 px-5 py-3 shadow-[0_24px_80px_rgba(15,23,42,0.45)] backdrop-blur-xl md:px-7 md:py-4"
         initial={{ opacity: 0, y: 16, scale: 0.98 }}
         animate={{ opacity: 1, y: 0, scale: 1 }}
         transition={{ duration: 0.5, ease: "easeOut" }}
       >
-        <div className="mb-8 flex flex-wrap items-center justify-between gap-4">
+        <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
           <motion.div
             className="inline-flex items-center gap-3 rounded-full border border-white/15 bg-white/5 px-4 py-2"
             initial={{ opacity: 0, x: -18 }}
             animate={{ opacity: 1, x: 0 }}
             transition={{ delay: 0.15, duration: 0.45 }}
           >
-            <ThemeLogo size={36} className="h-9 w-9 rounded-lg border border-white/15" priority />
+            <ThemeLogo size={36} className="h-9 w-9 rounded-full border border-white/15" priority />
             <span className="text-sm font-medium text-slate-100">CareerVista</span>
           </motion.div>
 
@@ -78,40 +77,47 @@ export default function IntroPage() {
             animate={{ opacity: 1, x: 0 }}
             transition={{ delay: 0.25, duration: 0.45 }}
           >
-            Loading workspace...
+            Preparing your AI workspace...
           </motion.p>
         </div>
 
         <motion.div
-          className="mb-8 flex justify-center"
+          className="mb-4 flex justify-center"
           initial={{ opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.25, duration: 0.45 }}
         >
-          <ThemeLogo size={112} className="h-24 w-24 rounded-2xl border border-white/20 md:h-28 md:w-28" priority />
+          <ThemeLogo size={88} className="h-16 w-16 rounded-full border border-white/20 md:h-20 md:w-20" priority />
         </motion.div>
 
         <motion.h1
-          className="mx-auto max-w-3xl text-center text-3xl font-semibold tracking-tight text-white md:text-5xl"
+          className="mx-auto max-w-3xl text-center text-4xl font-bold tracking-tight text-white drop-shadow-[0_8px_24px_rgba(15,23,42,0.55)] md:text-6xl"
           initial={{ opacity: 0, y: 14 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.35, duration: 0.5 }}
         >
-          Resume intelligence for both sides of hiring.
+          Where Talent Meets Opportunity, Powered by AI.
         </motion.h1>
 
+        <motion.div
+          className="mx-auto mt-3 h-1 w-44 rounded-full bg-gradient-to-r from-indigo-400 via-sky-300 to-emerald-300"
+          initial={{ opacity: 0, scaleX: 0.5 }}
+          animate={{ opacity: 1, scaleX: 1 }}
+          transition={{ delay: 0.42, duration: 0.45, ease: "easeOut" }}
+        />
+
         <motion.p
-          className="mx-auto mt-4 max-w-3xl text-center text-sm leading-7 text-slate-300 md:text-base"
+          className="mx-auto mt-2 max-w-3xl text-center text-sm leading-6 text-slate-300 md:text-base"
           initial={{ opacity: 0, y: 14 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.45, duration: 0.5 }}
         >
-          CareerVista combines FitRank and TalentLens into one product: recruiters get ranked shortlists, and candidates
-          get clear resume coaching against role requirements.
+          CareerVista uses AI to rank candidates and provide personalized resume insights, helping recruiters hire faster
+          and candidates stand out.
         </motion.p>
 
         <motion.div
-          className="mt-8 grid gap-4 sm:grid-cols-2"
+          className="mt-5 grid gap-3 sm:grid-cols-2"
           initial="hidden"
           animate="visible"
           variants={{
@@ -128,7 +134,7 @@ export default function IntroPage() {
           {highlights.map((item) => (
             <motion.article
               key={item.title}
-              className="rounded-2xl border border-white/10 bg-white/5 p-4"
+              className="rounded-2xl border border-white/10 bg-white/5 p-3"
               variants={{ hidden: { opacity: 0, y: 14 }, visible: { opacity: 1, y: 0 } }}
             >
               <item.icon className="h-5 w-5 text-indigo-300" />
@@ -138,27 +144,7 @@ export default function IntroPage() {
           ))}
         </motion.div>
 
-        <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
-          <motion.div initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.9 }}>
-            <Link
-              href="/features"
-              className="inline-flex items-center justify-center gap-2 rounded-full bg-indigo-500 px-6 py-3 text-sm font-medium text-white transition hover:bg-indigo-400"
-            >
-              Enter Home <ArrowRight className="h-4 w-4" />
-            </Link>
-          </motion.div>
-
-          <motion.div initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 1.0 }}>
-            <Link
-              href="/fitrank"
-              className="inline-flex items-center justify-center gap-2 rounded-full border border-white/15 bg-white/5 px-6 py-3 text-sm font-medium text-slate-100 transition hover:bg-white/10"
-            >
-              Skip to FitRank
-            </Link>
-          </motion.div>
-        </div>
-
-        <div className="mt-7 overflow-hidden rounded-full border border-white/10 bg-white/5">
+        <div className="mt-4 overflow-hidden rounded-full border border-white/10 bg-white/5">
           <motion.div
             className="h-1.5 origin-left bg-gradient-to-r from-indigo-500 via-indigo-400 to-emerald-400"
             initial={{ scaleX: 0 }}

@@ -1,8 +1,14 @@
-export function SummaryStats() {
+type SummaryStatsProps = {
+  resumes?: number;
+  topMatch?: number;
+  medianScore?: number;
+};
+
+export function SummaryStats({ resumes = 0, topMatch = 0, medianScore = 0 }: SummaryStatsProps) {
   const stats = [
-    ["Resumes", "24"],
-    ["Top match", "92%"],
-    ["Median score", "71%"],
+    ["Resumes", String(resumes)],
+    ["Top match", `${topMatch}%`],
+    ["Median score", `${medianScore}%`],
   ];
 
   return (

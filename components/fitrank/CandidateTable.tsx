@@ -1,7 +1,8 @@
 import { ScoreBar } from "@/components/fitrank/ScoreBar";
 import { SkillTags } from "@/components/fitrank/SkillTags";
+import type { CandidateScore } from "@/types/fitrank";
 
-const CANDIDATES = [
+const DEFAULT_CANDIDATES: CandidateScore[] = [
   {
     id: "c1",
     name: "Applicant 1042",
@@ -25,14 +26,23 @@ const CANDIDATES = [
   },
 ];
 
-export function CandidateTable() {
+type CandidateTableProps = {
+  candidates?: CandidateScore[];
+};
+
+export function CandidateTable({ candidates = DEFAULT_CANDIDATES }: CandidateTableProps) {
   return (
     <section className="glass rounded-[1.75rem] p-6">
       <h2 className="text-lg font-semibold text-white">Ranked candidates</h2>
       <p className="mt-2 text-sm text-slate-300">Sorted by cosine-similarity relevance score against the active role description.</p>
 
-      <div className="mt-6 space-y-4">
-        {CANDIDATES.map((candidate, index) => (
+      {candidates.length === 0 ? (
+        <div className="mt-6 rounded-2xl border border-white/10 bg-white/5 p-4 text-sm text-slate-300">
+          Upload resumes and run analysis to see ranked candidates.
+        </div>
+      ) : (
+        <div className="mt-6 space-y-4">
+          {candidates.map((candidate, index) => (
           <article key={candidate.id} className="rounded-2xl border border-white/10 bg-white/5 p-4">
             <div className="flex flex-wrap items-center justify-between gap-3">
               <div>
@@ -59,8 +69,9 @@ export function CandidateTable() {
               </div>
             </div>
           </article>
-        ))}
-      </div>
+          ))}
+        </div>
+      )}
     </section>
   );
 }
