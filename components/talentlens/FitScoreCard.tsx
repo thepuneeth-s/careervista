@@ -1,6 +1,10 @@
 import { ScoreBar } from "@/components/fitrank/ScoreBar";
 
-export function FitScoreCard() {
+type FitScoreCardProps = {
+  score?: number;
+};
+
+export function FitScoreCard({ score = 0 }: FitScoreCardProps) {
   return (
     <section className="glass rounded-[1.75rem] p-6">
       <h2 className="text-lg font-semibold text-white">Overall fit</h2>
@@ -8,7 +12,7 @@ export function FitScoreCard() {
         Snapshot score showing how closely your resume aligns with the selected job requirements.
       </p>
       <div className="mt-6">
-        <ScoreBar score={86} />
+        <ScoreBar score={score} />
       </div>
     </section>
   );
