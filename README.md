@@ -47,7 +47,7 @@ CareerVista is a dual-mode career intelligence platform built with Next.js 14 an
 | Type | Full-stack web application |
 | Framework | Next.js 14 App Router |
 | Language | TypeScript with strict type checking |
-| Runtime | Node.js 20.x |
+| Runtime | Node.js 26.x |
 | AI provider | Google Gemini API, called from server-side API routes |
 | Resume input | PDF files |
 | Deployment target | Vercel configuration is included |
@@ -172,7 +172,7 @@ Missing required fields or unreadable resume text return a 400 response. Unexpec
 
 ## Requirements
 
-- Node.js 20.x
+- Node.js 26.x
 - npm
 - A Google Gemini API key for AI-generated insights. Without it, the routes attempt their built-in fallback behavior; Gemini-specific insight quality is unavailable.
 
