@@ -26,6 +26,7 @@
 </p>
 
 <p align="center">
+	<a href="https://career-vistaai.vercel.app/"><strong>Open the live app</strong></a> ·
 	<a href="#local-setup">Get started</a> ·
 	<a href="#how-it-works">How it works</a> ·
 	<a href="#api-reference">API reference</a>
@@ -50,7 +51,8 @@ CareerVista is a dual-mode career intelligence platform built with Next.js 14 an
 | Runtime | Node.js 26.x |
 | AI provider | Google Gemini API, called from server-side API routes |
 | Resume input | PDF files |
-| Deployment target | Vercel configuration is included |
+| Live application | [career-vistaai.vercel.app](https://career-vistaai.vercel.app/) |
+| Deployment target | Vercel (`vercel.json`) |
 
 ## Features
 
@@ -212,7 +214,7 @@ Missing required fields or unreadable resume text return a 400 response. Unexpec
 
 ## Deployment
 
-The repository includes Vercel settings that use `npm install` and `npm run build`. No separate backend service is required because the API routes run in the Next.js application. Configure `GEMINI_API_KEY` and, optionally, `GEMINI_MODEL` in the deployment environment before deploying. Ensure deployment request and runtime limits are suitable for the size and number of uploaded PDFs.
+The live application is available at [career-vistaai.vercel.app](https://career-vistaai.vercel.app/). The repository includes Vercel settings that use `npm install` and `npm run build`. No separate backend service is required because the API routes run in the Next.js application. Configure `GEMINI_API_KEY` and, optionally, `GEMINI_MODEL` in the deployment environment before deploying. Ensure deployment request and runtime limits are suitable for the size and number of uploaded PDFs.
 
 ## Repository Structure
 
